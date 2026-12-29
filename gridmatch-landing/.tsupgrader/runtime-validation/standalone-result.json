@@ -1,0 +1,198 @@
+{
+  "planHash": "4a10b4cbe8641369db869982d0e7b5922abb26e170c387ce8b10377737699be0",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-29T14:13:23.1747620Z",
+  "retryCount": 3,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 37790,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "production-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E gridmatch-landing@0.0.0 build\r\n\u003E tsc -b \u0026\u0026 vite build\r\n\r\n\u001B[36mvite v8.4.6 \u001B[32mbuilding client environment for production...\u001B[36m\u001B[39m\r\ntransforming...\r\n\u2713 2250 modules transformed.\r\nrendering chunks...\r\ncomputing gzip size...\r\ndist/index.html                   1.22 kB \u2502 gzip:  0.68 kB\r\ndist/assets/index-DQxwdRZX.css   38.51 kB \u2502 gzip:  7.72 kB\r\ndist/assets/index-CY1RLRBE.js   276.68 kB \u2502 gzip: 84.16 kB\r\n\r\n\u001B[32m\u2713 built in 533ms\u001B[39m\r\n",
+        "durationMs": 2381
+      },
+      {
+        "name": "lint",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E gridmatch-landing@0.0.0 lint\r\n\u003E oxlint\r\n\r\n",
+        "durationMs": 810
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E gridmatch-landing@0.0.0 test\r\n\u003E vitest run\r\n\r\n\r\n RUN  v5.1.2 D:/7. FILE TUGAS OR GABUT/2. PROJECT BACALAGA/gridmatch-landing\r\n\r\n\r\n Test Files  1 passed (1)\r\n      Tests  2 passed (2)\r\n   Start at  22:13:20\r\n   Duration  657ms (import 44%, transform 43%, tests 9%, worker 4%)\r\n\r\n",
+        "durationMs": 2403,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 2,
+          "testsPassed": 2,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "home-route-responds",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!doctype html\u003E\n\u003Chtml lang=\u0022id\u0022 class=\u0022scroll-smooth\u0022\u003E\n  \u003Chead\u003E\n    \u003Cscript type=\u0022module\u0022\u003Eimport { injectIntoGlobalHook } from \u0022/@react-refresh\u0022;\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () =\u003E {};\nwindow.$RefreshSig$ = () =\u003E (type) =\u003E type;\u003C/script\u003E\n\n    \u003Cscript type=\u0022module\u0022 src=\u0022/@vite/client\u0022\u003E\u003C/script\u003E\n\n    \u003Cmeta charset=\u0022UTF-8\u0022 /\u003E\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1.0\u0022 /\u003E\n    \u003Ctitle\u003EGRIDMATCH | Short break, sharp calls. | Offline Futsal Tactical Tagging\u003C/title\u003E\n    \u003Cmeta\n      name=\u0022description\u0022\n      content=\u0022GRIDMATCH by Northern Sky. Aplikasi analisis pertandingan futsal offline-first untuk tablet Android. Catat momen penting dalam satu ketuk, putar klip instan, coret video, dan buka laporan jeda di satu layar.\u0022\n    /\u003E\n    \u003Clink rel=\u0022preconnect\u0022 href=\u0022https://fonts.googleapis.com\u0022 /\u003E\n    \u003Clink rel=\u0022preconnect\u0022 href=\u0022https://fonts.gstatic.com\u0022 crossorigin /\u003E\n    \u003Clink\n      href=\u0022https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700\u0026family=Plus\u002BJakarta\u002BSans:wght@500;600;700;800\u0026display=swap\u0022\n      rel=\u0022stylesheet\u0022\n    /\u003E\n    \u003Clink rel=\u0022icon\u0022 type=\u0022image/jpeg\u0022 href=\u0022/logo.jpeg\u0022 /\u003E\n  \u003C/head\u003E\n  \u003Cbody class=\u0022bg-[#F3F2E8] text-[#17231B] antialiased selection:bg-[#C8EF78]/40 selection:text-[#17231B]\u0022\u003E\n    \u003Cdiv id=\u0022root\u0022\u003E\u003C/div\u003E\n    \u003Cscript type=\u0022module\u0022 src=\u0022/src/main.tsx\u0022\u003E\u003C/script\u003E\n  \u003C/body\u003E\n\u003C/html\u003E\n\n--- server output ---\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E gridmatch-landing@0.0.0 dev\r\n\u003E vite --host 127.0.0.1 --port 4178 --strictPort\r\n\r\n\r\n  \u001B[32m\u001B[1mVITE\u001B[22m v8.4.6\u001B[39m  \u001B[2mready in \u001B[0m\u001B[1m736\u001B[22m\u001B[2m\u001B[0m ms\u001B[22m\r\n\r\n  \u001B[32m\u279C\u001B[39m  \u001B[1mLocal\u001B[22m:   \u001B[36mhttp://127.0.0.1:\u001B[1m4178\u001B[22m/\u001B[39m\r\n",
+        "durationMs": 1591
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "D:\\5. GDG\\npm.cmd",
+        "args": [
+          "ci"
+        ],
+        "cwd": "D:\\7. FILE TUGAS OR GABUT\\2. PROJECT BACALAGA\\gridmatch-landing",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "D:\\5. GDG\\node.EXE",
+        "nodeVersion": "v24.15.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "D:\\5. GDG\\npm.cmd",
+        "packageManagerVersion": "11.12.1",
+        "cleanup": {
+          "RootProcessId": 30572,
+          "Completed": true,
+          "ProcessesObserved": 5,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "production-build",
+        "resolvedExecutable": "D:\\5. GDG\\npm.cmd",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "D:\\7. FILE TUGAS OR GABUT\\2. PROJECT BACALAGA\\gridmatch-landing",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "D:\\5. GDG\\node.EXE",
+        "nodeVersion": "v24.15.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "D:\\5. GDG\\npm.cmd",
+        "packageManagerVersion": "11.12.1",
+        "cleanup": {
+          "RootProcessId": 30968,
+          "Completed": true,
+          "ProcessesObserved": 9,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "lint",
+        "resolvedExecutable": "D:\\5. GDG\\npm.cmd",
+        "args": [
+          "run",
+          "lint"
+        ],
+        "cwd": "D:\\7. FILE TUGAS OR GABUT\\2. PROJECT BACALAGA\\gridmatch-landing",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "D:\\5. GDG\\node.EXE",
+        "nodeVersion": "v24.15.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "D:\\5. GDG\\npm.cmd",
+        "packageManagerVersion": "11.12.1",
+        "cleanup": {
+          "RootProcessId": 26664,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "D:\\5. GDG\\npm.cmd",
+        "args": [
+          "test"
+        ],
+        "cwd": "D:\\7. FILE TUGAS OR GABUT\\2. PROJECT BACALAGA\\gridmatch-landing",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "D:\\5. GDG\\node.EXE",
+        "nodeVersion": "v24.15.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "D:\\5. GDG\\npm.cmd",
+        "packageManagerVersion": "11.12.1",
+        "cleanup": {
+          "RootProcessId": 27808,
+          "Completed": true,
+          "ProcessesObserved": 9,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "home-route-responds",
+        "resolvedExecutable": "D:\\5. GDG\\npm.cmd",
+        "args": [
+          "run",
+          "dev",
+          "--",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "4178",
+          "--strictPort"
+        ],
+        "cwd": "D:\\7. FILE TUGAS OR GABUT\\2. PROJECT BACALAGA\\gridmatch-landing",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "D:\\5. GDG\\node.EXE",
+        "nodeVersion": "v24.15.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "D:\\5. GDG\\npm.cmd",
+        "packageManagerVersion": "11.12.1",
+        "cleanup": {
+          "RootProcessId": 18668,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 5,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}

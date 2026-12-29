@@ -187,6 +187,7 @@ export const TRANSLATIONS: Record<
       headlineHighlight: string;
       headlineEnd: string;
       subheadline: string;
+      reviewInsight: string;
       primaryCta: string;
       kpis: { value: string; label: string }[];
       trustLabel: string;

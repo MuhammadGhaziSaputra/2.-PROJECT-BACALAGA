@@ -28,7 +28,7 @@ export const InteractivePreview: React.FC<InteractivePreviewProps> = ({ lang }) 
 
   return (
     <section id="preview" className="bg-[#F3F2E8] pb-20 lg:pb-[110px]">
-      <div className="max-w-[1192px] mx-auto px-6 lg:px-0">
+      <div className="mx-auto w-full max-w-[1192px] min-w-0 px-6 lg:px-0">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl space-y-3">
             <span className="inline-block px-4 py-2 rounded-full border border-[#D9DCCF] bg-[#FFFEF8]/70 backdrop-blur-md text-xs font-medium text-[#596258]">
@@ -58,20 +58,20 @@ export const InteractivePreview: React.FC<InteractivePreviewProps> = ({ lang }) 
           </div>
         </div>
 
-        <div className="rounded-2xl bg-[#17231B] p-3 sm:p-4 shadow-[0_24px_48px_-12px_rgba(15,23,42,0.22)] border border-slate-800">
+        <div className="min-w-0 rounded-2xl bg-[#17231B] p-2 shadow-[0_24px_48px_-12px_rgba(15,23,42,0.22)] border border-slate-800 sm:p-4">
           {activeTab === 'tagger' && (
-            <div className="rounded-[20px] overflow-hidden bg-[#F3F2E8]">
+            <div className="min-w-0 rounded-[20px] overflow-hidden bg-[#F3F2E8]">
               <div className="bg-[#17231B] text-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5 font-semibold text-sm">
-                  <span className="text-[#BDEB77]">{DUMMY_MATCH_PREVIEW.homeTeam}</span>
-                  <span className="tnum px-2.5 py-0.5 rounded-lg bg-[#FFFEF8]/15 font-bold text-base">
+                <div className="flex min-w-0 flex-wrap items-center gap-2 font-semibold text-sm">
+                  <span className="min-w-0 truncate text-[#BDEB77]">{DUMMY_MATCH_PREVIEW.homeTeam}</span>
+                  <span className="tnum shrink-0 rounded-lg bg-[#FFFEF8]/15 px-2.5 py-0.5 font-bold text-base">
                     {DUMMY_MATCH_PREVIEW.homeScore}
                   </span>
-                  <span className="text-slate-400">-</span>
-                  <span className="tnum px-2.5 py-0.5 rounded-lg bg-[#FFFEF8]/15 font-bold text-base">
+                  <span className="shrink-0 text-slate-400">:</span>
+                  <span className="tnum shrink-0 rounded-lg bg-[#FFFEF8]/15 px-2.5 py-0.5 font-bold text-base">
                     {DUMMY_MATCH_PREVIEW.opponentScore}
                   </span>
-                  <span className="text-[#C1794B]">{DUMMY_MATCH_PREVIEW.opponentTeam}</span>
+                  <span className="min-w-0 truncate text-[#C1794B]">{DUMMY_MATCH_PREVIEW.opponentTeam}</span>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -194,8 +194,8 @@ export const InteractivePreview: React.FC<InteractivePreviewProps> = ({ lang }) 
 
               <div className="p-4 grid lg:grid-cols-12 gap-4">
                 <div className="lg:col-span-7 space-y-4">
-                  <div className="bg-[#FFFEF8] rounded-2xl border border-[#D9DCCF] p-4 space-y-3">
-                    <div className="grid grid-cols-5 gap-2">
+                  <div className="min-w-0 rounded-2xl border border-[#D9DCCF] bg-[#FFFEF8] p-3 space-y-3 sm:p-4">
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
                       {DUMMY_MATCH_PREVIEW.stats.map((s) => (
                         <div
                           key={s.label}

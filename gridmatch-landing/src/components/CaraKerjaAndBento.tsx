@@ -21,7 +21,7 @@ export const CaraKerjaAndBento: React.FC<CaraKerjaAndBentoProps> = ({ lang }) =>
 
       {/* Section 1: Cara Kerja (3 Frosted Glass Cards) */}
       {SITE_CONFIG.sectionsEnabled.caraKerja && (
-        <section id="cara-kerja" className="relative z-10 max-w-[1192px] mx-auto px-6 lg:px-0 py-20 lg:py-[110px]">
+        <section id="cara-kerja" className="relative z-10 mx-auto w-full max-w-[1192px] min-w-0 px-6 py-16 sm:py-20 lg:px-0 lg:py-[110px]">
           <div className="text-center max-w-2xl mx-auto mb-14 space-y-5">
             <span className="inline-block px-4 py-2 rounded-full border border-[#D9DCCF] bg-[#FFFEF8]/70 backdrop-blur-md text-xs font-medium text-[#596258]">
               {ck.eyebrow}
@@ -36,7 +36,7 @@ export const CaraKerjaAndBento: React.FC<CaraKerjaAndBentoProps> = ({ lang }) =>
             {ck.steps.map((step, idx) => (
               <div
                 key={step.title}
-                className="glass-card rounded-2xl p-5 flex flex-col justify-between min-h-[380px]"
+                className="glass-card min-w-0 rounded-2xl p-4 flex flex-col justify-between min-h-[380px] sm:p-5"
               >
                 {/* Clean Mini UI Illustration */}
                 <div className="h-[200px] rounded-[20px] bg-[#17231B] p-4 flex flex-col justify-between text-white">
@@ -51,7 +51,7 @@ export const CaraKerjaAndBento: React.FC<CaraKerjaAndBentoProps> = ({ lang }) =>
                       <div className="px-3 py-2 rounded-lg bg-[#FFFEF8]/10 text-xs">
                         Home vs Opponent, 1st Half
                       </div>
-                      <div className="flex gap-2">
+                      <div className="flex flex-wrap gap-2">
                         <span className="px-2.5 py-1 rounded-md bg-[#789E42] text-[11px] font-semibold">
                           Live / Fake Live
                         </span>
@@ -104,10 +104,10 @@ export const CaraKerjaAndBento: React.FC<CaraKerjaAndBentoProps> = ({ lang }) =>
 
       {/* Section 2: Fitur Bento Layout */}
       {SITE_CONFIG.sectionsEnabled.bentoFeatures && (
-        <section id="fitur" className="relative z-10 max-w-[1192px] mx-auto px-6 lg:px-0 pb-20 lg:pb-[110px]">
+        <section id="fitur" className="relative z-10 mx-auto w-full max-w-[1192px] min-w-0 px-6 pb-16 sm:pb-20 lg:px-0 lg:pb-[110px]">
           <div className="flex flex-col lg:flex-row gap-8 lg:gap-10 items-stretch">
             {/* Left: Heading + 2 Sub-Cards */}
-            <div className="flex-1 flex flex-col justify-between gap-8">
+            <div className="flex min-w-0 flex-1 flex-col justify-between gap-8">
               <div className="space-y-4 max-w-xl">
                 <span className="inline-block px-4 py-2 rounded-full border border-[#D9DCCF] bg-[#FFFEF8]/70 backdrop-blur-md text-xs font-medium text-[#596258]">
                   {bento.eyebrow}
@@ -123,7 +123,7 @@ export const CaraKerjaAndBento: React.FC<CaraKerjaAndBentoProps> = ({ lang }) =>
                 {bento.smallCards.map((card) => (
                   <div
                     key={card.title}
-                    className="glass-card rounded-2xl p-7 flex flex-col justify-between min-h-[210px]"
+                    className="glass-card min-w-0 rounded-2xl p-5 flex flex-col justify-between min-h-[210px] sm:p-7"
                   >
                     <div>
                       <h3 className="font-display text-xl font-semibold text-[#17231B]">
@@ -148,7 +148,7 @@ export const CaraKerjaAndBento: React.FC<CaraKerjaAndBentoProps> = ({ lang }) =>
             </div>
 
             {/* Right: Tall Showcase Card */}
-            <div className="lg:w-[420px] glass-card rounded-2xl p-7 flex flex-col justify-between">
+            <div className="glass-card w-full min-w-0 rounded-2xl p-5 flex flex-col justify-between sm:p-7 lg:w-[420px] lg:shrink-0">
               <div className="h-[240px] rounded-[16px] bg-[#17231B] p-4 flex flex-col justify-between">
                 <div className="flex items-center justify-between text-[11px] text-slate-400">
                   <span>TELESTRATION & COURT MAP</span>
@@ -184,7 +184,7 @@ export const CaraKerjaAndBento: React.FC<CaraKerjaAndBentoProps> = ({ lang }) =>
 
       {/* Section 3: Keunggulan (3 Frosted Cards with Soft Gradient Icon Square) */}
       {SITE_CONFIG.sectionsEnabled.keunggulan && (
-        <section className="relative z-10 max-w-[1192px] mx-auto px-6 lg:px-0 pb-20 lg:pb-[110px]">
+        <section className="relative z-10 mx-auto w-full max-w-[1192px] min-w-0 px-6 pb-16 sm:pb-20 lg:px-0 lg:pb-[110px]">
           <div className="text-center mb-14">
             <span className="inline-block px-4 py-2 rounded-full border border-[#D9DCCF] bg-[#FFFEF8]/70 backdrop-blur-md text-xs font-medium text-[#596258]">
               {keu.eyebrow}

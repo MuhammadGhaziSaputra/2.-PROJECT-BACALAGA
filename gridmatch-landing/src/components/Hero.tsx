@@ -17,15 +17,15 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
 
   return (
     <section className="relative overflow-hidden bg-[#F3F2E8]">
-      <div className="mx-auto max-w-[1192px] px-6 py-16 sm:py-20 lg:px-0 lg:py-24">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          <div>
+      <div className="mx-auto w-full max-w-[1192px] px-6 py-14 sm:py-20 lg:px-0 lg:py-24">
+        <div className="grid min-w-0 items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+          <div className="min-w-0">
             <p className="mb-6 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#526044]">
               <span className="h-2 w-2 rounded-full bg-[#78A83B]" />
               {lang === 'id' ? 'Analisis futsal, lebih praktis' : 'Futsal review, made practical'}
             </p>
 
-            <h1 className="max-w-[660px] font-display text-[42px] font-bold leading-[1.05] tracking-[-0.045em] text-[#17231B] sm:text-[58px] lg:text-[68px]">
+            <h1 className="max-w-[660px] font-display text-[40px] font-bold leading-[1.05] tracking-[-0.045em] text-[#17231B] sm:text-[58px] lg:text-[68px]">
               {t.headlineLead}
               <span className="inline-block rounded-md bg-[#C8EF78] px-2 pb-1">
                 {t.headlineHighlight}
@@ -46,7 +46,7 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
               </a>
             </div>
 
-            <div className="mt-10 grid max-w-[470px] grid-cols-2 gap-6">
+            <div className="mt-8 grid w-full max-w-[470px] grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-6">
               {t.kpis.map((kpi) => (
                 <div key={kpi.value} className="border-l-[3px] border-[#9DCB55] pl-4">
                   <div className="tnum font-display text-2xl font-bold leading-none text-[#17231B] sm:text-3xl">
@@ -58,10 +58,10 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[510px] lg:ml-auto">
-            <div className="relative z-10 rounded-2xl bg-[#17231B] p-5 text-white shadow-[0_24px_55px_-22px_rgba(23,35,27,0.55)] sm:p-7">
-              <div className="flex items-center justify-between gap-4 border-b border-white/15 pb-5">
-                <div>
+          <div className="relative mx-auto w-full min-w-0 max-w-[510px] lg:ml-auto">
+            <div className="relative z-10 min-w-0 rounded-2xl bg-[#17231B] p-4 text-white shadow-[0_24px_55px_-22px_rgba(23,35,27,0.55)] sm:p-7">
+              <div className="flex min-w-0 items-center justify-between gap-2 border-b border-white/15 pb-5 sm:gap-4">
+                <div className="min-w-0">
                   <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B9C5B7]">
                     GRIDMATCH / REVIEW
                   </p>
@@ -69,21 +69,21 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
                     {lang === 'id' ? 'Ringkasan babak pertama' : 'First-half summary'}
                   </p>
                 </div>
-                <span className="rounded-md bg-[#C8EF78] px-2.5 py-1.5 text-xs font-bold text-[#17231B]">
+                <span className="shrink-0 rounded-md bg-[#C8EF78] px-2.5 py-1.5 text-xs font-bold text-[#17231B]">
                   1H, {DUMMY_MATCH_PREVIEW.clock}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between gap-3 py-6">
-                <span className="min-w-0 flex-1 truncate text-sm font-semibold text-[#BDEB77]">
+              <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 py-5 sm:gap-3 sm:py-6">
+                <span className="min-w-0 truncate text-xs font-semibold text-[#BDEB77] sm:text-sm">
                   {DUMMY_MATCH_PREVIEW.homeTeam}
                 </span>
-                <span className="tnum rounded-lg bg-[#FFFEF8]/10 px-4 py-2 text-2xl font-bold tracking-wider">
+                <span className="tnum rounded-lg bg-[#FFFEF8]/10 px-2.5 py-2 text-xl font-bold tracking-wider sm:px-4 sm:text-2xl">
                   {DUMMY_MATCH_PREVIEW.homeScore}
                   <span className="mx-2 text-white/40">:</span>
                   {DUMMY_MATCH_PREVIEW.opponentScore}
                 </span>
-                <span className="min-w-0 flex-1 truncate text-right text-sm font-semibold text-[#F2A873]">
+                <span className="min-w-0 truncate text-right text-xs font-semibold text-[#F2A873] sm:text-sm">
                   {DUMMY_MATCH_PREVIEW.opponentTeam}
                 </span>
               </div>

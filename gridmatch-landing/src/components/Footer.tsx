@@ -10,10 +10,10 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
 
   return (
     <footer className="bg-[#17231B] text-white">
-      <div className="max-w-[1192px] mx-auto px-6 lg:px-0 py-12 lg:py-16">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-10">
+      <div className="mx-auto w-full max-w-[1192px] min-w-0 px-6 py-12 lg:px-0 lg:py-16">
+        <div className="grid min-w-0 grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-5 lg:gap-10">
           {/* Cols 1-2: Brand & Tagline */}
-          <div className="col-span-2 space-y-4">
+          <div className="col-span-2 min-w-0 space-y-4">
             <div className="flex items-center gap-3">
               <img
                 src="/logo.png"
@@ -30,7 +30,7 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
           </div>
 
           {/* Col 3: Product */}
-          <div className="space-y-3">
+          <div className="min-w-0 space-y-3">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-white">
               {t.productTitle}
             </h4>
@@ -46,7 +46,7 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
           </div>
 
           {/* Col 4: Support */}
-          <div className="space-y-3">
+          <div className="min-w-0 space-y-3">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-white">
               {t.helpTitle}
             </h4>
@@ -62,12 +62,12 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
           </div>
 
           {/* Col 5: Contact */}
-          <div className="space-y-3">
+          <div className="min-w-0 space-y-3">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-white">
               {t.contactTitle}
             </h4>
             <ul className="space-y-2 text-sm text-white/60">
-              <li>{SITE_CONFIG.ctaLinks.contactEmail}</li>
+              <li className="break-all">{SITE_CONFIG.ctaLinks.contactEmail}</li>
               <li>{SITE_CONFIG.ctaLinks.websiteDomain}</li>
             </ul>
           </div>

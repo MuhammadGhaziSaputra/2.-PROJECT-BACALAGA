@@ -16,8 +16,8 @@ export const PrototypeGallery: React.FC<PrototypeGalleryProps> = ({ lang }) => {
   const [selected, setSelected] = useState<ScreenCapture | null>(null);
 
   return (
-    <section id="prototipe" className="bg-[#F3F2E8] pb-20 lg:pb-[110px]">
-      <div className="max-w-[1192px] mx-auto px-6 lg:px-0">
+    <section id="prototipe" className="bg-[#F3F2E8] pb-16 sm:pb-20 lg:pb-[110px]">
+      <div className="mx-auto w-full max-w-[1192px] min-w-0 px-6 lg:px-0">
         <div className="text-center max-w-[640px] mx-auto mb-12 space-y-4">
           <span className="inline-block px-4 py-2 rounded-full border border-[#D9DCCF] bg-[#FFFEF8]/70 backdrop-blur-md text-xs font-medium text-[#596258]">
             {t.eyebrow}
@@ -34,7 +34,7 @@ export const PrototypeGallery: React.FC<PrototypeGalleryProps> = ({ lang }) => {
               key={cap.id}
               type="button"
               onClick={() => setSelected(cap)}
-              className="group text-left rounded-2xl bg-[#FFFEF8] border border-[#D9DCCF] p-5 hover:border-[#789E42]/40 hover:shadow-[0_8px_32px_rgba(0,0,0,0.06)] transition-all cursor-pointer flex flex-col justify-between"
+              className="group min-w-0 text-left rounded-2xl bg-[#FFFEF8] border border-[#D9DCCF] p-4 hover:border-[#789E42]/40 hover:shadow-[0_8px_32px_rgba(0,0,0,0.06)] transition-all cursor-pointer flex flex-col justify-between sm:p-5"
             >
               <div>
                 <div className="rounded-xl overflow-hidden bg-[#17231B] aspect-[16/10] mb-4">

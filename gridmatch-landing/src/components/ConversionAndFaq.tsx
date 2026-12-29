@@ -26,12 +26,12 @@ export const ConversionAndFaq: React.FC<ConversionAndFaqProps> = ({ lang }) => {
   return (
     <>
       {SITE_CONFIG.sectionsEnabled.conversionBanner && (
-        <section id="early-access" className="bg-[#F3F2E8] px-4 sm:px-6 pb-20 lg:pb-[100px]">
-          <div className="max-w-[1192px] mx-auto rounded-2xl bg-[#17231B] p-6 sm:p-10 lg:p-14 text-white shadow-xl">
-            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <section id="early-access" className="bg-[#F3F2E8] px-4 pb-16 sm:px-6 sm:pb-20 lg:pb-[100px]">
+          <div className="mx-auto w-full max-w-[1192px] min-w-0 rounded-2xl bg-[#17231B] p-5 text-white shadow-xl sm:p-10 lg:p-14">
+            <div className="grid min-w-0 items-center gap-8 lg:grid-cols-12 lg:gap-12">
               {/* Left Dark Card */}
-              <div className="lg:col-span-6 order-2 lg:order-1">
-                <div className="rounded-2xl bg-[#243328] border border-white/10 p-6 sm:p-8 space-y-6">
+              <div className="min-w-0 order-2 lg:col-span-6 lg:order-1">
+                <div className="min-w-0 rounded-2xl bg-[#243328] border border-white/10 p-5 space-y-6 sm:p-8">
                   <div>
                     <h3 className="font-display text-2xl font-semibold text-white">
                       {b.cardTitle}
@@ -41,13 +41,13 @@ export const ConversionAndFaq: React.FC<ConversionAndFaqProps> = ({ lang }) => {
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-6 pt-2 border-t border-white/10">
+                  <div className="grid min-w-0 grid-cols-2 gap-4 pt-2 border-t border-white/10 sm:gap-6">
                     {b.cardKpis.map((kpi) => (
                       <div key={kpi.value}>
                         <div className="tnum font-display text-3xl sm:text-4xl font-normal text-[#DCE8C9]">
                           {kpi.value}
                         </div>
-                        <div className="mt-1 text-xs text-slate-400">{kpi.label}</div>
+                        <div className="mt-1 break-words text-xs text-slate-400">{kpi.label}</div>
                       </div>
                     ))}
                   </div>
@@ -55,7 +55,7 @@ export const ConversionAndFaq: React.FC<ConversionAndFaqProps> = ({ lang }) => {
               </div>
 
               {/* Right CTA Copy */}
-              <div className="lg:col-span-6 order-1 lg:order-2 space-y-5">
+              <div className="min-w-0 order-1 space-y-5 lg:col-span-6 lg:order-2">
                 <h2 className="font-display text-[34px] sm:text-[44px] lg:text-[50px] font-semibold leading-[1.12] text-white">
                   {b.title}
                 </h2>
@@ -79,7 +79,7 @@ export const ConversionAndFaq: React.FC<ConversionAndFaqProps> = ({ lang }) => {
 
       {SITE_CONFIG.sectionsEnabled.faq && (
         <section id="faq" className="bg-[#E9EBDD] py-16 lg:py-[100px]">
-          <div className="max-w-[820px] mx-auto px-6 lg:px-0">
+          <div className="mx-auto w-full max-w-[820px] min-w-0 px-6 lg:px-0">
             <div className="text-center mb-12 space-y-3">
               <h2 className="font-display text-[32px] sm:text-[42px] font-semibold text-[#17231B]">
                 {faq.title}
@@ -97,7 +97,7 @@ export const ConversionAndFaq: React.FC<ConversionAndFaqProps> = ({ lang }) => {
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
                       className="w-full py-5 text-left flex items-center justify-between gap-4 cursor-pointer"
                     >
-                      <span className="font-semibold text-[#17231B] text-base sm:text-lg">
+                      <span className="min-w-0 font-semibold text-[#17231B] text-base sm:text-lg">
                         {item.q}
                       </span>
                       <ChevronDown
@@ -126,7 +126,7 @@ export const ConversionAndFaq: React.FC<ConversionAndFaqProps> = ({ lang }) => {
           onClick={() => setModalOpen(false)}
         >
           <div
-            className="max-w-md w-full rounded-2xl bg-[#FFFEF8] text-[#17231B] p-7 shadow-2xl relative"
+            className="relative w-full max-w-md min-w-0 rounded-2xl bg-[#FFFEF8] p-5 text-[#17231B] shadow-2xl sm:p-7"
             onClick={(e) => e.stopPropagation()}
           >
             <button

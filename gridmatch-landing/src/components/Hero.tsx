@@ -20,8 +20,7 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
       <div className="mx-auto w-full max-w-[1192px] px-6 py-14 sm:py-20 lg:px-0 lg:py-24">
         <div className="grid min-w-0 items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div className="min-w-0">
-            <p className="mb-6 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#526044]">
-              <span className="h-2 w-2 rounded-full bg-[#78A83B]" />
+            <p className="mb-6 text-xs font-bold uppercase tracking-[0.16em] text-[#526044]">
               {lang === 'id' ? 'Analisis futsal, lebih praktis' : 'Futsal review, made practical'}
             </p>
 

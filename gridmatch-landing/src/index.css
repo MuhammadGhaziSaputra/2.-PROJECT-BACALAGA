@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #F3F2E8;
+  --color-surface: #FFFEF8;
+  --color-header: #17231B;
+  --color-ink: #17231B;
+  --color-muted: #596258;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-display);
+  }
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.brand-underline {
+  color: #526F32;
+  background-image: linear-gradient(to top, rgba(200, 239, 120, 0.9) 0.085em, transparent 0.085em);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.glass-card {
+  background-color: #FFFEF8;
+  border: 1px solid #D9DCCF;
+  box-shadow: 0 12px 28px -18px rgba(23, 35, 27, 0.22);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.glass-card:hover {
+  box-shadow: 0 18px 32px -18px rgba(23, 35, 27, 0.3);
+  transform: translateY(-2px);
+}
+
+.tactile-btn {
+  transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tactile-btn:active {
+  transform: translateY(1.5px);
+}

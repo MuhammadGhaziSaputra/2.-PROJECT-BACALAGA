@@ -1,15 +1,54 @@
 import React, { useState } from 'react';
-import { X } from 'lucide-react';
+import { CheckCircle2, Send, X } from 'lucide-react';
 import { type Language, SITE_CONFIG, TRANSLATIONS } from '../data/landingContent';
 
 interface FooterProps {
   lang: Language;
 }
 
+interface LocalBugReport {
+  id: string;
+  name: string;
+  title: string;
+  category: string;
+  priority: string;
+  description: string;
+  steps: string;
+  contact: string;
+}
+
 export const Footer: React.FC<FooterProps> = ({ lang }) => {
   const t = TRANSLATIONS[lang].footer;
   const [openPanel, setOpenPanel] = useState<'docs' | 'bugs' | null>(null);
+  const [localReports, setLocalReports] = useState<LocalBugReport[]>([]);
+  const [reportForm, setReportForm] = useState({
+    name: '',
+    title: '',
+    category: TRANSLATIONS[lang].footer.bugs.categories[0],
+    priority: TRANSLATIONS[lang].footer.bugs.priorities[1],
+    description: '',
+    steps: '',
+    contact: '',
+  });
   const panel = openPanel ? t[openPanel] : null;
+
+  const handleBugReportSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const report: LocalBugReport = {
+      ...reportForm,
+      id: `LOCAL-${String(localReports.length + 1).padStart(3, '0')}`,
+    };
+    setLocalReports((reports) => [report, ...reports]);
+    setReportForm({
+      name: '',
+      title: '',
+      category: t.bugs.categories[0],
+      priority: t.bugs.priorities[1],
+      description: '',
+      steps: '',
+      contact: '',
+    });
+  };
 
   return (
     <footer className="bg-[#17231B] text-white">
@@ -172,31 +211,165 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
                   </div>
                 </>
               ) : (
-                <div className="space-y-3">
-                  {t.bugs.items.map((item) => (
-                    <article
-                      key={item.id}
-                      className="rounded-xl border border-[#D9DCCF] bg-white p-4 sm:p-5"
+                <div className="space-y-6">
+                  <form
+                    onSubmit={handleBugReportSubmit}
+                    className="space-y-4 rounded-2xl border border-[#D9DCCF] bg-white p-4 sm:p-6"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <h3 className="font-display text-lg font-semibold">{t.bugs.formTitle}</h3>
+                      <span className="rounded-full bg-[#F3F2E8] px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-[#596258]">
+                        {t.bugs.formNote}
+                      </span>
+                    </div>
+
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <label className="space-y-1.5 text-xs font-semibold text-[#596258]">
+                        {t.bugs.nameLabel}
+                        <input
+                          value={reportForm.name}
+                          onChange={(event) => setReportForm({ ...reportForm, name: event.target.value })}
+                          placeholder={t.bugs.namePlaceholder}
+                          className="w-full rounded-lg border border-[#D9DCCF] bg-[#FFFEF8] px-3 py-2.5 text-sm font-normal text-[#17231B] placeholder:text-[#8A9188] focus:outline-none focus:ring-2 focus:ring-[#789E42]"
+                        />
+                      </label>
+                      <label className="space-y-1.5 text-xs font-semibold text-[#596258]">
+                        {t.bugs.issueTitleLabel} *
+                        <input
+                          required
+                          value={reportForm.title}
+                          onChange={(event) => setReportForm({ ...reportForm, title: event.target.value })}
+                          placeholder={t.bugs.issueTitlePlaceholder}
+                          className="w-full rounded-lg border border-[#D9DCCF] bg-[#FFFEF8] px-3 py-2.5 text-sm font-normal text-[#17231B] placeholder:text-[#8A9188] focus:outline-none focus:ring-2 focus:ring-[#789E42]"
+                        />
+                      </label>
+                      <label className="space-y-1.5 text-xs font-semibold text-[#596258]">
+                        {t.bugs.categoryLabel}
+                        <select
+                          value={reportForm.category}
+                          onChange={(event) => setReportForm({ ...reportForm, category: event.target.value })}
+                          className="w-full rounded-lg border border-[#D9DCCF] bg-[#FFFEF8] px-3 py-2.5 text-sm font-normal text-[#17231B] focus:outline-none focus:ring-2 focus:ring-[#789E42]"
+                        >
+                          {t.bugs.categories.map((category) => (
+                            <option key={category} value={category}>{category}</option>
+                          ))}
+                        </select>
+                      </label>
+                      <label className="space-y-1.5 text-xs font-semibold text-[#596258]">
+                        {t.bugs.priorityLabel}
+                        <select
+                          value={reportForm.priority}
+                          onChange={(event) => setReportForm({ ...reportForm, priority: event.target.value })}
+                          className="w-full rounded-lg border border-[#D9DCCF] bg-[#FFFEF8] px-3 py-2.5 text-sm font-normal text-[#17231B] focus:outline-none focus:ring-2 focus:ring-[#789E42]"
+                        >
+                          {t.bugs.priorities.map((priority) => (
+                            <option key={priority} value={priority}>{priority}</option>
+                          ))}
+                        </select>
+                      </label>
+                    </div>
+
+                    <label className="block space-y-1.5 text-xs font-semibold text-[#596258]">
+                      {t.bugs.descriptionLabel} *
+                      <textarea
+                        required
+                        rows={3}
+                        value={reportForm.description}
+                        onChange={(event) => setReportForm({ ...reportForm, description: event.target.value })}
+                        placeholder={t.bugs.descriptionPlaceholder}
+                        className="w-full resize-y rounded-lg border border-[#D9DCCF] bg-[#FFFEF8] px-3 py-2.5 text-sm font-normal text-[#17231B] placeholder:text-[#8A9188] focus:outline-none focus:ring-2 focus:ring-[#789E42]"
+                      />
+                    </label>
+
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <label className="space-y-1.5 text-xs font-semibold text-[#596258]">
+                        {t.bugs.stepsLabel}
+                        <textarea
+                          rows={2}
+                          value={reportForm.steps}
+                          onChange={(event) => setReportForm({ ...reportForm, steps: event.target.value })}
+                          placeholder={t.bugs.stepsPlaceholder}
+                          className="w-full resize-y rounded-lg border border-[#D9DCCF] bg-[#FFFEF8] px-3 py-2.5 text-sm font-normal text-[#17231B] placeholder:text-[#8A9188] focus:outline-none focus:ring-2 focus:ring-[#789E42]"
+                        />
+                      </label>
+                      <label className="space-y-1.5 text-xs font-semibold text-[#596258]">
+                        {t.bugs.contactLabel}
+                        <input
+                          value={reportForm.contact}
+                          onChange={(event) => setReportForm({ ...reportForm, contact: event.target.value })}
+                          placeholder={t.bugs.contactPlaceholder}
+                          className="w-full rounded-lg border border-[#D9DCCF] bg-[#FFFEF8] px-3 py-2.5 text-sm font-normal text-[#17231B] placeholder:text-[#8A9188] focus:outline-none focus:ring-2 focus:ring-[#789E42]"
+                        />
+                      </label>
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="tactile-btn inline-flex items-center justify-center gap-2 rounded-lg bg-[#17231B] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#2A3A2D]"
                     >
-                      <div className="flex flex-wrap items-start justify-between gap-3">
+                      <Send className="h-4 w-4" />
+                      {t.bugs.submitLabel}
+                    </button>
+                  </form>
+
+                  {localReports.length > 0 && (
+                    <div role="status" className="space-y-3">
+                      <div className="flex items-start gap-3 rounded-xl border border-[#BBD39A] bg-[#EAF1DF] p-4">
+                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#526F32]" />
                         <div>
-                          <p className="text-[10px] font-bold uppercase tracking-wide text-[#789E42]">
-                            {item.id}
-                          </p>
-                          <h3 className="mt-1 font-display text-base font-semibold">{item.title}</h3>
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                          <span className="rounded-full bg-[#F3F2E8] px-3 py-1 text-[11px] font-semibold text-[#596258]">
-                            {item.priority}
-                          </span>
-                          <span className="rounded-full bg-[#F2DDD3] px-3 py-1 text-[11px] font-semibold text-[#8B4A32]">
-                            {item.status}
-                          </span>
+                          <p className="text-sm font-semibold text-[#17231B]">{t.bugs.successTitle}</p>
+                          <p className="mt-1 text-xs leading-relaxed text-[#596258]">{t.bugs.successMessage}</p>
                         </div>
                       </div>
-                      <p className="mt-3 text-sm leading-relaxed text-[#596258]">{item.description}</p>
-                    </article>
-                  ))}
+                      {localReports.map((report) => (
+                        <article key={report.id} className="rounded-xl border border-[#BBD39A] bg-[#F7FAF2] p-4">
+                          <div className="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                              <p className="text-[10px] font-bold uppercase tracking-wide text-[#789E42]">{report.id}</p>
+                              <h4 className="mt-1 font-display text-sm font-semibold">{report.title}</h4>
+                            </div>
+                            <span className="rounded-full bg-[#EAF1DF] px-3 py-1 text-[10px] font-semibold text-[#526F32]">
+                              {t.bugs.localStatus}
+                            </span>
+                          </div>
+                          <p className="mt-2 text-xs text-[#596258]">
+                            {report.category} · {report.priority}{report.name ? ` · ${report.name}` : ''}
+                          </p>
+                          <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-[#596258]">{report.description}</p>
+                          {report.steps && <p className="mt-2 whitespace-pre-wrap text-xs leading-relaxed text-[#596258]">{report.steps}</p>}
+                          {report.contact && <p className="mt-2 break-all text-xs text-[#596258]">{report.contact}</p>}
+                        </article>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="space-y-3">
+                    <h3 className="font-display text-base font-semibold">{t.bugs.examplesTitle}</h3>
+                    {t.bugs.items.map((item) => (
+                      <article
+                        key={item.id}
+                        className="rounded-xl border border-[#D9DCCF] bg-[#F8F8F2] p-4 sm:p-5"
+                      >
+                        <div className="flex flex-wrap items-start justify-between gap-3">
+                          <div>
+                            <p className="text-[10px] font-bold uppercase tracking-wide text-[#789E42]">
+                              {item.id}
+                            </p>
+                            <h4 className="mt-1 font-display text-base font-semibold">{item.title}</h4>
+                          </div>
+                          <div className="flex flex-wrap gap-2">
+                            <span className="rounded-full bg-[#F3F2E8] px-3 py-1 text-[11px] font-semibold text-[#596258]">
+                              {item.priority}
+                            </span>
+                            <span className="rounded-full bg-[#F2DDD3] px-3 py-1 text-[11px] font-semibold text-[#8B4A32]">
+                              {item.status}
+                            </span>
+                          </div>
+                        </div>
+                        <p className="mt-3 text-sm leading-relaxed text-[#596258]">{item.description}</p>
+                      </article>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>

@@ -266,6 +266,27 @@ export const TRANSLATIONS: Record<
         title: string;
         summary: string;
         dummyLabel: string;
+        formTitle: string;
+        formNote: string;
+        nameLabel: string;
+        namePlaceholder: string;
+        issueTitleLabel: string;
+        issueTitlePlaceholder: string;
+        categoryLabel: string;
+        categories: string[];
+        priorityLabel: string;
+        priorities: string[];
+        descriptionLabel: string;
+        descriptionPlaceholder: string;
+        stepsLabel: string;
+        stepsPlaceholder: string;
+        contactLabel: string;
+        contactPlaceholder: string;
+        submitLabel: string;
+        successTitle: string;
+        successMessage: string;
+        localStatus: string;
+        examplesTitle: string;
         items: {
           id: string;
           title: string;
@@ -475,8 +496,30 @@ export const TRANSLATIONS: Record<
         eyebrow: 'TRACKER CONTOH',
         title: 'Laporan Bug',
         summary:
-          'Daftar berikut hanya data dummy untuk pratinjau tampilan. Belum diverifikasi sebagai bug aktual.',
+          'Isi formulir untuk membuat contoh laporan. Untuk saat ini laporan hanya tampil di sesi browser ini dan belum terkirim ke tim.',
         dummyLabel: 'Semua tiket adalah contoh',
+        formTitle: 'Kirim Laporan Bug',
+        formNote: 'Simulasi lokal · belum tersimpan atau terkirim',
+        nameLabel: 'Nama pelapor (opsional)',
+        namePlaceholder: 'Nama Anda',
+        issueTitleLabel: 'Ringkasan masalah',
+        issueTitlePlaceholder: 'Contoh: video berhenti saat membuka klip',
+        categoryLabel: 'Area yang terdampak',
+        categories: ['Tagging', 'Pemutar video', 'Laporan jeda', 'Tampilan', 'Lainnya'],
+        priorityLabel: 'Dampak masalah',
+        priorities: ['Rendah', 'Sedang', 'Tinggi', 'Kritis'],
+        descriptionLabel: 'Ceritakan masalahnya',
+        descriptionPlaceholder: 'Apa yang terjadi dan hasil apa yang Anda harapkan?',
+        stepsLabel: 'Langkah untuk mengulang (opsional)',
+        stepsPlaceholder: '1. Buka ...  2. Tekan ...  3. Masalah muncul ...',
+        contactLabel: 'Email/WhatsApp untuk dihubungi (opsional)',
+        contactPlaceholder: 'nama@email.com atau nomor WhatsApp',
+        submitLabel: 'Buat laporan contoh',
+        successTitle: 'Laporan dibuat di pratinjau',
+        successMessage:
+          'Belum ada data yang dikirim. Laporan ini hanya tersimpan sementara di halaman selama sesi ini.',
+        localStatus: 'Simulasi lokal',
+        examplesTitle: 'Contoh tiket dummy',
         items: [
           {
             id: 'DEMO-001',
@@ -704,8 +747,30 @@ export const TRANSLATIONS: Record<
         eyebrow: 'SAMPLE TRACKER',
         title: 'Bug Reports',
         summary:
-          'The entries below are dummy data for the UI preview. They are not verified actual bugs.',
+          'Use the form to create a sample report. For now, reports only appear in this browser session and are not sent to the team.',
         dummyLabel: 'All tickets are examples',
+        formTitle: 'Submit a Bug Report',
+        formNote: 'Local simulation · not saved or sent',
+        nameLabel: 'Reporter name (optional)',
+        namePlaceholder: 'Your name',
+        issueTitleLabel: 'Issue summary',
+        issueTitlePlaceholder: 'Example: video stops when opening a clip',
+        categoryLabel: 'Area affected',
+        categories: ['Tagging', 'Video player', 'Halftime review', 'UI', 'Other'],
+        priorityLabel: 'Impact',
+        priorities: ['Low', 'Medium', 'High', 'Critical'],
+        descriptionLabel: 'Describe the issue',
+        descriptionPlaceholder: 'What happened, and what did you expect to happen?',
+        stepsLabel: 'Steps to reproduce (optional)',
+        stepsPlaceholder: '1. Open ...  2. Select ...  3. The issue appears ...',
+        contactLabel: 'Email/WhatsApp for follow-up (optional)',
+        contactPlaceholder: 'name@email.com or WhatsApp number',
+        submitLabel: 'Create sample report',
+        successTitle: 'Report added to preview',
+        successMessage:
+          'No data was sent. This report is temporarily shown on this page for this session only.',
+        localStatus: 'Local simulation',
+        examplesTitle: 'Dummy ticket examples',
         items: [
           {
             id: 'DEMO-001',

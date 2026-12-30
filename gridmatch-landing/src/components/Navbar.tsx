@@ -13,6 +13,41 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang }) => {
   const nextLanguage: Language = lang === 'id' ? 'en' : 'id';
   const languageButtonLabel =
     lang === 'id' ? 'Ganti bahasa ke English' : 'Switch language to Indonesian';
+  const languageSwitch = (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={lang === 'en'}
+      aria-label={languageButtonLabel}
+      onClick={() => onToggleLang(nextLanguage)}
+      className="relative inline-flex h-9 w-20 shrink-0 cursor-pointer items-center rounded-full border-2 border-[#17231B] bg-[#FFFEF8] p-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#789E42]"
+    >
+      <span
+        aria-hidden="true"
+        className={`absolute left-2.5 text-xs font-bold text-[#596258] transition-opacity ${
+          lang === 'en' ? 'opacity-100' : 'opacity-0'
+        }`}
+      >
+        ID
+      </span>
+      <span
+        aria-hidden="true"
+        className={`absolute right-2.5 text-xs font-bold text-[#596258] transition-opacity ${
+          lang === 'id' ? 'opacity-100' : 'opacity-0'
+        }`}
+      >
+        EN
+      </span>
+      <span
+        aria-hidden="true"
+        className={`absolute left-1 top-1 flex h-7 w-7 items-center justify-center rounded-full bg-[#17231B] text-[10px] font-bold text-white transition-transform duration-200 ${
+          lang === 'en' ? 'translate-x-10' : 'translate-x-0'
+        }`}
+      >
+        {lang.toUpperCase()}
+      </span>
+    </button>
+  );
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#D9DCCF] bg-[#F3F2E8]/95 px-4 py-3 backdrop-blur-md sm:px-6">
@@ -40,14 +75,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang }) => {
         </nav>
 
         <div className="hidden shrink-0 items-center gap-3 lg:flex">
-          <button
-            type="button"
-            onClick={() => onToggleLang(nextLanguage)}
-            className="cursor-pointer rounded bg-[#DCE8C9] px-2 py-1 text-xs font-bold text-[#17231B] transition-colors hover:bg-[#C8EF78]"
-            aria-label={languageButtonLabel}
-          >
-            {lang.toUpperCase()}
-          </button>
+          {languageSwitch}
 
           <a
             href={SITE_CONFIG.ctaLinks.earlyAccessId}
@@ -82,14 +110,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang }) => {
             </a>
           ))}
           <div className="pt-3 flex items-center justify-between gap-3 border-t border-[#D9DCCF]">
-            <button
-              type="button"
-              onClick={() => onToggleLang(nextLanguage)}
-              className="cursor-pointer rounded-full border border-[#D9DCCF] bg-[#F3F2E8] px-3 py-1.5 text-xs font-bold text-[#17231B] transition-colors hover:bg-[#DCE8C9]"
-              aria-label={languageButtonLabel}
-            >
-              {lang.toUpperCase()}
-            </button>
+            {languageSwitch}
             <a
               href={SITE_CONFIG.ctaLinks.earlyAccessId}
               onClick={() => setMobileOpen(false)}

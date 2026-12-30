@@ -40,7 +40,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang }) => {
       </span>
       <span
         aria-hidden="true"
-        className={`absolute left-[6px] top-1 flex h-7 w-7 items-center justify-center rounded-full bg-[#17231B] text-[10px] font-bold text-white transition-transform duration-200 ${
+        className={`absolute left-[6px] top-[2px] flex h-7 w-7 items-center justify-center rounded-full bg-[#17231B] text-[10px] font-bold text-white transition-transform duration-200 ${
           lang === 'en' ? 'translate-x-10' : 'translate-x-0'
         }`}
       >

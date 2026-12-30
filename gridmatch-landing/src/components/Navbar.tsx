@@ -40,7 +40,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang }) => {
       </span>
       <span
         aria-hidden="true"
-        className={`absolute left-1 top-1 flex h-7 w-7 items-center justify-center rounded-full bg-[#17231B] text-[10px] font-bold text-white transition-transform duration-200 ${
+        className={`absolute left-[6px] top-1 flex h-7 w-7 items-center justify-center rounded-full bg-[#17231B] text-[10px] font-bold text-white transition-transform duration-200 ${
           lang === 'en' ? 'translate-x-10' : 'translate-x-0'
         }`}
       >
@@ -62,7 +62,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang }) => {
           </span>
         </a>
 
-        <nav className="ml-auto hidden items-center gap-5 lg:flex">
+        <nav className="ml-auto hidden w-[370px] shrink-0 grid-cols-[100px_65px_82px_78px_45px] items-center justify-items-center lg:grid">
           {t.links.map((link) => (
             <a
               key={link.href}
@@ -79,7 +79,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang }) => {
 
           <a
             href={SITE_CONFIG.ctaLinks.earlyAccessId}
-            className="tactile-btn inline-flex items-center rounded-lg bg-[#17231B] px-5 py-3 text-sm font-bold text-white hover:bg-[#2A3A2D]"
+            className="tactile-btn inline-flex w-[120px] items-center justify-center whitespace-nowrap rounded-lg bg-[#17231B] px-3 py-3 text-sm font-bold text-white hover:bg-[#2A3A2D]"
           >
             {t.cta}
           </a>

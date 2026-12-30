@@ -10,6 +10,9 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const t = TRANSLATIONS[lang].nav;
+  const nextLanguage: Language = lang === 'id' ? 'en' : 'id';
+  const languageButtonLabel =
+    lang === 'id' ? 'Ganti bahasa ke English' : 'Switch language to Indonesian';
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#D9DCCF] bg-[#F3F2E8]/95 px-4 py-3 backdrop-blur-md sm:px-6">
@@ -37,30 +40,14 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang }) => {
         </nav>
 
         <div className="hidden shrink-0 items-center gap-3 lg:flex">
-          <div
-            className="inline-flex items-center gap-1"
-            role="group"
-            aria-label="Language switcher"
+          <button
+            type="button"
+            onClick={() => onToggleLang(nextLanguage)}
+            className="cursor-pointer rounded bg-[#DCE8C9] px-2 py-1 text-xs font-bold text-[#17231B] transition-colors hover:bg-[#C8EF78]"
+            aria-label={languageButtonLabel}
           >
-            <button
-              type="button"
-              onClick={() => onToggleLang('id')}
-              className={`cursor-pointer rounded px-2 py-1 text-xs font-bold transition-colors ${
-              lang === 'id' ? 'bg-[#DCE8C9] text-[#17231B]' : 'text-[#596258]'
-              }`}
-            >
-              ID
-            </button>
-            <button
-              type="button"
-              onClick={() => onToggleLang('en')}
-              className={`cursor-pointer rounded px-2 py-1 text-xs font-bold transition-colors ${
-              lang === 'en' ? 'bg-[#DCE8C9] text-[#17231B]' : 'text-[#596258]'
-              }`}
-            >
-              EN
-            </button>
-          </div>
+            {lang.toUpperCase()}
+          </button>
 
           <a
             href={SITE_CONFIG.ctaLinks.earlyAccessId}
@@ -95,26 +82,14 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang }) => {
             </a>
           ))}
           <div className="pt-3 flex items-center justify-between gap-3 border-t border-[#D9DCCF]">
-            <div className="inline-flex items-center rounded-full bg-[#F3F2E8] p-1">
-              <button
-                type="button"
-                onClick={() => onToggleLang('id')}
-                className={`px-3 py-1 text-xs font-semibold rounded-full ${
-                  lang === 'id' ? 'bg-[#FFFEF8] text-[#17231B]' : 'text-[#596258]'
-                }`}
-              >
-                ID
-              </button>
-              <button
-                type="button"
-                onClick={() => onToggleLang('en')}
-                className={`px-3 py-1 text-xs font-semibold rounded-full ${
-                  lang === 'en' ? 'bg-[#FFFEF8] text-[#17231B]' : 'text-[#596258]'
-                }`}
-              >
-                EN
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => onToggleLang(nextLanguage)}
+              className="cursor-pointer rounded-full border border-[#D9DCCF] bg-[#F3F2E8] px-3 py-1.5 text-xs font-bold text-[#17231B] transition-colors hover:bg-[#DCE8C9]"
+              aria-label={languageButtonLabel}
+            >
+              {lang.toUpperCase()}
+            </button>
             <a
               href={SITE_CONFIG.ctaLinks.earlyAccessId}
               onClick={() => setMobileOpen(false)}

@@ -78,8 +78,8 @@ export const ConversionAndFaq: React.FC<ConversionAndFaqProps> = ({ lang }) => {
       )}
 
       {SITE_CONFIG.sectionsEnabled.faq && (
-        <section id="faq" className="bg-[#E9EBDD] py-16 lg:py-[100px]">
-          <div className="mx-auto w-full max-w-[820px] min-w-0 px-6 lg:px-0">
+        <section className="bg-[#E9EBDD] py-16 lg:py-[100px]">
+          <div id="faq" className="mx-auto w-full max-w-[820px] min-w-0 px-6 lg:px-0">
             <div className="text-center mb-12 space-y-3">
               <h2 className="font-display text-[32px] sm:text-[42px] font-semibold text-[#17231B]">
                 {faq.title}

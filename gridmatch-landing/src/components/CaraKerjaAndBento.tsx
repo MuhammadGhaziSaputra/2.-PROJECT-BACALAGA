@@ -21,8 +21,8 @@ export const CaraKerjaAndBento: React.FC<CaraKerjaAndBentoProps> = ({ lang }) =>
 
       {/* Section 1: Cara Kerja (3 Frosted Glass Cards) */}
       {SITE_CONFIG.sectionsEnabled.caraKerja && (
-        <section id="cara-kerja" className="relative z-10 mx-auto w-full max-w-[1192px] min-w-0 px-6 py-16 sm:py-20 lg:px-0 lg:py-[110px]">
-          <div className="text-center max-w-2xl mx-auto mb-14 space-y-5">
+        <section className="relative z-10 mx-auto w-full max-w-[1192px] min-w-0 px-6 py-16 sm:py-20 lg:px-0 lg:py-[110px]">
+          <div id="cara-kerja" className="text-center max-w-2xl mx-auto mb-14 space-y-5">
             <span className="inline-block px-4 py-2 rounded-full border border-[#D9DCCF] bg-[#FFFEF8]/70 backdrop-blur-md text-xs font-medium text-[#596258]">
               {ck.eyebrow}
             </span>

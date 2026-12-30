@@ -245,11 +245,35 @@ export const TRANSLATIONS: Record<
     footer: {
       tagline: string;
       productTitle: string;
-      productLinks: string[];
+      productLinks: { label: string; href: string }[];
       helpTitle: string;
-      helpLinks: string[];
+      helpLinks: { label: string; action: 'trial' | 'docs' | 'bugs' }[];
       contactTitle: string;
       copyright: string;
+      docs: {
+        eyebrow: string;
+        title: string;
+        summary: string;
+        dummyLabel: string;
+        facts: { label: string; value: string }[];
+        includedTitle: string;
+        included: string[];
+        deferredTitle: string;
+        deferred: string[];
+      };
+      bugs: {
+        eyebrow: string;
+        title: string;
+        summary: string;
+        dummyLabel: string;
+        items: {
+          id: string;
+          title: string;
+          priority: string;
+          status: string;
+          description: string;
+        }[];
+      };
     };
   }
 > = {
@@ -407,11 +431,79 @@ export const TRANSLATIONS: Record<
       tagline:
         'Aplikasi analisis futsal offline-first untuk tablet Android. Short break, sharp calls.',
       productTitle: 'PRODUK',
-      productLinks: ['Cara Kerja', 'Fitur Utama', 'Preview UI', 'Prototipe Tablet', 'FAQ'],
+      productLinks: [
+        { label: 'Cara Kerja', href: '#cara-kerja' },
+        { label: 'Fitur Utama', href: '#fitur' },
+        { label: 'Preview UI', href: '#preview' },
+        { label: 'Prototipe Tablet', href: '#prototipe' },
+        { label: 'FAQ', href: '#faq' },
+      ],
       helpTitle: 'DUKUNGAN',
-      helpLinks: ['Uji Coba Lapangan', 'Dokumentasi MVP', 'Laporan Bug'],
+      helpLinks: [
+        { label: 'Uji Coba Lapangan', action: 'trial' },
+        { label: 'Dokumentasi MVP', action: 'docs' },
+        { label: 'Laporan Bug', action: 'bugs' },
+      ],
       contactTitle: 'KONTAK',
       copyright: '© 2026 GRIDMATCH by Northern Sky. Dibuat untuk pelatih futsal.',
+      docs: {
+        eyebrow: 'RINGKASAN PRODUK',
+        title: 'Dokumentasi MVP v0.1',
+        summary:
+          'Ringkasan dummy berdasarkan ruang lingkup GRIDMATCH untuk membantu uji coba awal.',
+        dummyLabel: 'Data contoh · bukan dokumen rilis resmi',
+        facts: [
+          { label: 'Platform', value: 'Tablet Android · lanskap' },
+          { label: 'Koneksi', value: 'Offline-first · data lokal' },
+          { label: 'Versi', value: 'MVP v0.1' },
+        ],
+        includedTitle: 'Ruang lingkup MVP',
+        included: [
+          'Setup laga dan tagging yang dapat dikustomisasi.',
+          'Pemutaran klip virtual dari video MP4 lokal.',
+          'Telestration dan peta titik lapangan manual.',
+          'Laporan jeda babak dengan statistik dan sorotan.',
+        ],
+        deferredTitle: 'Belum termasuk',
+        deferred: [
+          'Akun, sinkronisasi cloud, dan live streaming.',
+          'Ekspor potongan video MP4 dan multi-kamera.',
+          'Deteksi kejadian otomatis berbasis AI.',
+        ],
+      },
+      bugs: {
+        eyebrow: 'TRACKER CONTOH',
+        title: 'Laporan Bug',
+        summary:
+          'Daftar berikut hanya data dummy untuk pratinjau tampilan. Belum diverifikasi sebagai bug aktual.',
+        dummyLabel: 'Semua tiket adalah contoh',
+        items: [
+          {
+            id: 'DEMO-001',
+            title: 'Koreksi titik sinkron Kick-off',
+            priority: 'Sedang',
+            status: 'Belum diverifikasi',
+            description:
+              'Contoh laporan: posisi awal video mungkin perlu dikoreksi setelah proses sinkronisasi.',
+          },
+          {
+            id: 'DEMO-002',
+            title: 'Urutan tombol preset',
+            priority: 'Rendah',
+            status: 'Menunggu pengecekan',
+            description:
+              'Contoh laporan: urutan tombol pada papan kustom perlu dicek setelah preset dimuat ulang.',
+          },
+          {
+            id: 'DEMO-003',
+            title: 'Keterbacaan laporan di tablet',
+            priority: 'Rendah',
+            status: 'Belum diverifikasi',
+            description:
+              'Contoh laporan: pastikan kartu statistik tetap terbaca pada ukuran tablet yang berbeda.',
+          },
+        ],
+      },
     },
   },
   en: {
@@ -568,11 +660,79 @@ export const TRANSLATIONS: Record<
       tagline:
         'Offline-first futsal match analysis app for Android tablets. Short break, sharp calls.',
       productTitle: 'PRODUCT',
-      productLinks: ['How It Works', 'Features', 'UI Preview', 'Prototype', 'FAQ'],
+      productLinks: [
+        { label: 'How It Works', href: '#cara-kerja' },
+        { label: 'Features', href: '#fitur' },
+        { label: 'UI Preview', href: '#preview' },
+        { label: 'Tablet Prototype', href: '#prototipe' },
+        { label: 'FAQ', href: '#faq' },
+      ],
       helpTitle: 'SUPPORT',
-      helpLinks: ['Field Trial', 'MVP Docs', 'Bug Report'],
+      helpLinks: [
+        { label: 'Field Trial', action: 'trial' },
+        { label: 'MVP Docs', action: 'docs' },
+        { label: 'Bug Report', action: 'bugs' },
+      ],
       contactTitle: 'CONTACT',
       copyright: '© 2026 GRIDMATCH by Northern Sky. Built for futsal coaches.',
+      docs: {
+        eyebrow: 'PRODUCT OVERVIEW',
+        title: 'MVP v0.1 Documentation',
+        summary:
+          'A dummy overview of GRIDMATCH scope to support early field testing.',
+        dummyLabel: 'Sample data · not an official release document',
+        facts: [
+          { label: 'Platform', value: 'Android tablet · landscape' },
+          { label: 'Connectivity', value: 'Offline-first · local data' },
+          { label: 'Version', value: 'MVP v0.1' },
+        ],
+        includedTitle: 'MVP scope',
+        included: [
+          'Match setup and customizable event tagging.',
+          'Virtual clip playback from local MP4 video.',
+          'Telestration and a manual court map.',
+          'Halftime review with stats and highlights.',
+        ],
+        deferredTitle: 'Not included yet',
+        deferred: [
+          'Accounts, cloud sync, and live streaming.',
+          'MP4 clip export and multi-camera support.',
+          'Automated event detection with AI.',
+        ],
+      },
+      bugs: {
+        eyebrow: 'SAMPLE TRACKER',
+        title: 'Bug Reports',
+        summary:
+          'The entries below are dummy data for the UI preview. They are not verified actual bugs.',
+        dummyLabel: 'All tickets are examples',
+        items: [
+          {
+            id: 'DEMO-001',
+            title: 'Kick-off sync adjustment',
+            priority: 'Medium',
+            status: 'Unverified',
+            description:
+              'Sample report: the video start position may need adjustment after synchronization.',
+          },
+          {
+            id: 'DEMO-002',
+            title: 'Preset button ordering',
+            priority: 'Low',
+            status: 'Needs review',
+            description:
+              'Sample report: verify custom board button order after reloading a preset.',
+          },
+          {
+            id: 'DEMO-003',
+            title: 'Tablet report readability',
+            priority: 'Low',
+            status: 'Unverified',
+            description:
+              'Sample report: check that stat cards remain readable on different tablet sizes.',
+          },
+        ],
+      },
     },
   },
 };

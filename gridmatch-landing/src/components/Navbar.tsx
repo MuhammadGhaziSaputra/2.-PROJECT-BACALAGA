@@ -16,7 +16,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang }) => {
       <div className="relative mx-auto flex h-[60px] max-w-[1192px] items-center justify-between gap-4">
         {/* Left: Brand Logo */}
         <a href="#" className="flex items-center gap-2.5 shrink-0">
-          <span className="w-9 h-9 rounded-xl bg-[#17231B] flex items-center justify-center p-1.5 shadow-sm">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#17231B] shadow-sm">
             <img src="/logo.png" alt="GRIDMATCH Logo" className="w-full h-full object-contain" />
           </span>
           <span className="font-display font-bold tracking-tight text-lg text-[#17231B]">
